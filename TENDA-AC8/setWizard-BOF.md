@@ -1,5 +1,5 @@
 # Tenda AC8 V2 V02.03.01.90_multi Unauthenticated goform/setWizard Buffer Overflow
-
+![](https://github.com/raisecnull/Security-Research/blob/758df1da7be48adb3ca4e56a1da263f909850825/TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART.png)
 ## Summary
 - A stack-based buffer overflow vulnerability exists in the `goform/setWizard` HTTP endpoint of `Tenda AC8 V2 V02.03.01.90_multi`. The `wifiSSID` and `wifiPwd` parameter of setup wizard's `PPOE`,`DYNAMIC`, and `STATIC`  are `not length-validated` before being persisted to `NVRAM`. On subsequent `read/use` of this value, an `unsanitized copy operation overflows a fixed-size stack buffer`, overwriting the saved `return address` and allowing `full control` of the program counter (PC). Exploitation results in `complete denial of service`: the device becomes entirely `unresponsive` (`no LAN`, `no Wi-Fi`, `no response to the hardware reset button`) and `requires low-level UART/flash recovery to restore`.
 
