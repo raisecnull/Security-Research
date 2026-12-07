@@ -113,7 +113,6 @@ All six combinations were independently submitted and independently confirmed to
 - Recovery is instead achieved by racing the application-level CLI, which initializes in the main thread concurrently with the crashing thread. By racing the CLI during the boot window before the crashing thread faults, it is possible to issue `nvram default` and restore the device to a bootable state before the corrupted configuration is reloaded.
 
 ## Suggested Remediation
-- Replace the device.
 - Enforce strict length validation on `wifiSSID` and `wifiPwd` (across all `goform/setWizard` WAN modes) server-side before accepting or persisting to NVRAM, rejecting any value exceeding the destination buffer's safe capacity.
 - Replace unbounded copy operations (e.g. `strcpy`/`sprintf`-class calls) with bounded equivalents (`strncpy`/`snprintf`) sized to the destination buffer.
 - Validate stored NVRAM values for length/sanity on read-back at boot, independent of what validation (if any) was applied at write time, so a corrupted or crafted NVRAM entry cannot re-trigger the fault on every subsequent boot.
