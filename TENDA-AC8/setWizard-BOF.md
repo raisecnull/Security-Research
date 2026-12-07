@@ -21,7 +21,7 @@
 ### Root Cause
  
 The `goform/setWizard` endpoint handles first-run and reconfiguration requests for all three WAN modes (PPPoE, Dynamic/DHCP, Static).
-![](TENDA-AC8/img/PPOE.png)
+![](Security-Research/TENDA-AC8/img/PPOE.png)
 
 ![](TENDA-AC8/img/DYNAMIC.png)
 
