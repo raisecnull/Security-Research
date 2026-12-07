@@ -83,12 +83,12 @@ All three requests were accepted (`HTTP/1.1 200 OK`, `{"errCode":"0"}`) with no 
 
 | Mode | Parameter | Request accepted (errCode:0) | Offset | Crash register match (`epc`/`ra`/`BadVA`) | Weaponized PC/RA hijack |
 |------|-----------|-------------------------------|--------|---------------------------------------------|--------------------------|
-| PPPoE | `wifiSSID` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
-| PPPoE | `wifiPwd` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
-| Dynamic | `wifiSSID` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
-| Dynamic | `wifiPwd` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
-| Static | `wifiSSID` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
-| Static | `wifiPwd` | ✅ | 104 | `0x62616162` | *[confirmed / not independently tested]* |
+| PPPoE | `wifiSSID` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
+| PPPoE | `wifiPwd` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
+| Dynamic | `wifiSSID` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
+| Dynamic | `wifiPwd` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
+| Static | `wifiSSID` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
+| Static | `wifiPwd` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
 
 All six combinations were independently submitted and independently confirmed to crash at the identical offset with the identical register signature, consistent with a single shared handler/buffer layout processing whichever fields are present for the selected mode (see Root Cause).
 
@@ -96,7 +96,7 @@ All six combinations were independently submitted and independently confirmed to
 
 - **Denial of Service (persistent):** A single unauthenticated request permanently converts the device into a self-sustaining boot loop. Each boot reloads the corrupted NVRAM value, re-triggers the overflow, and crashes again — no further attacker interaction is required after the initial request.
 - **Recovery requires hardware-level intervention:** Normal recovery paths (web UI, physical reset button, standard TFTP recovery mode) are unavailable, as the fault occurs during early configuration initialization before these handlers are live. Recovery requires UART console access to race the application-level CLI and issue `nvram default` before the crashing read/copy occurs on a given boot attempt.
-- **Potential for Remote Code Execution:** PC and RA were demonstrated to be fully and precisely attacker-controlled (see weaponized hijack evidence for [parameter]). An attacker with a valid, mapped, useful target address (e.g., a ROP gadget) could redirect execution to attacker-chosen code rather than an invalid marker address.
+- **Potential for Remote Code Execution:** PC and RA were demonstrated to be fully and precisely attacker-controlled. An attacker with a valid, mapped, useful target address (e.g., a ROP gadget) could redirect execution to attacker-chosen code rather than an invalid marker address.
 - **Privileged execution context:** The firmware is a single-address-space eCos RTOS with no user/kernel privilege separation between threads — the crashing thread runs at the same privilege level as networking, HTTP handling, and all other system services. Any code execution achieved via this primitive is inherently full-system, unrestricted-privilege execution.
 
 ## Reproduction Steps
