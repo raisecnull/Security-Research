@@ -113,8 +113,6 @@ For each affected parameter below, two forms of evidence are provided:
 
 ![](/TENDA-AC8/img/cyclic-offset.png)
  
-*[Burp screenshot(s) + UART screenshot(s) go here]*
- 
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
 
