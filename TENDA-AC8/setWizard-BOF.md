@@ -43,37 +43,37 @@ The `goform/setWizard` request body is identical in structure across all three W
 
 `wanType=dhcp`, oversized `wifiPwd`:
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-PWD.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-PWD.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART2.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
 
 ### Static mode
 
 `wanType=static`, oversized `wifiSSID`:
 
-![](TENDA-AC8/img/STATIC-WIFI-SSID.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-SSID-UART.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID-UART.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-SSID-UART2.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png) 
+![](/TENDA-AC8/img/cyclic-offset.png) 
 
 ### PPPoE mode
 
 `wanType=pppoe`, oversized `wifiSSID`:
 
-![](TENDA-AC8/img/PPOE-WIFI-SSID.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-SSID-UART.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID-UART.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-SSID-UART2.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
 
 All three requests were accepted (`HTTP/1.1 200 OK`, `{"errCode":"0"}`) with no session cookie or admin credential required (`ecos_pw` absent or empty), confirming unauthenticated reachability in every mode.
 
