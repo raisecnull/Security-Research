@@ -21,7 +21,7 @@
 
 ## Root Cause
 
-The `goform/setWizard` endpoint handles first-run and reconfiguration requests for all three WAN modes (PPPoE, Dynamic/DHCP, Static). Regardless of mode, the `wifiSSID` and `wifiPwd` fields submitted in the request are accepted with no server-side length validation and are persisted to NVRAM as part of the wizard's configuration commit.
+The `goform/setWizard` endpoint handles first-run and reconfiguration requests for all three WAN modes (PPPoE, Dynamic/DHCP, Static).Regardless of mode, the `wifiSSID` and `wifiPwd` fields submitted in the request are accepted with no server-side length validation and are persisted to NVRAM as part of the wizard's configuration commit.
 
 The overflow itself does not occur at the moment the HTTP request is processed — it occurs on **subsequent read-back** of the stored value. When the device next loads or re-applies the WiFi configuration (on every boot, and during any process that re-reads the WiFi block from NVRAM), the stored `wifiSSID`/`wifiPwd` value is copied into a fixed-size stack buffer without a bounds check. An oversized stored value overflows this buffer, overwriting the saved return address (MIPS `$ra` / register `R31`) and, on function return, the program counter (PC).
 
@@ -40,6 +40,7 @@ For each affected parameter below, two forms of evidence are provided:
 The `goform/setWizard` request body is identical in structure across all three WAN modes — only `wanType` and the mode-specific WAN fields (`wanIP`/`wanMask`/`wanGateway` for Static; `wanPPPoEUser`/`wanPPPoEPwd` for PPPoE; none for Dynamic/DHCP) differ. The `wifiSSID` and `wifiPwd` fields are present and processed identically regardless of mode. One representative request is shown per mode below; `wifiSSID` and `wifiPwd` were each independently tested as the oversized/cyclic-pattern field, with identical acceptance (`errCode:"0"`) and identical crash signature in every case (see Affected Parameters table below), so the remaining three request/response pairs are not separately embedded.
 
 ### Dynamic (DHCP) mode
+![](/TENDA-AC8/img/DYNAMIC.png)
 
 `wanType=dhcp`, oversized `wifiPwd`:
 
@@ -52,6 +53,7 @@ The `goform/setWizard` request body is identical in structure across all three W
 ![](/TENDA-AC8/img/cyclic-offset.png)
 
 ### Static mode
+![](/TENDA-AC8/img/STATIC.png)
 
 `wanType=static`, oversized `wifiSSID`:
 
@@ -64,7 +66,7 @@ The `goform/setWizard` request body is identical in structure across all three W
 ![](/TENDA-AC8/img/cyclic-offset.png) 
 
 ### PPPoE mode
-
+![](/TENDA-AC8/img/PPOE.png)
 `wanType=pppoe`, oversized `wifiSSID`:
 
 ![](/TENDA-AC8/img/PPOE-WIFI-SSID.png)
