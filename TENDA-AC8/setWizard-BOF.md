@@ -22,9 +22,9 @@
 The `goform/setWizard` endpoint handles first-run and reconfiguration requests for all three WAN modes (PPPoE, Dynamic/DHCP, Static).
 ![](/TENDA-AC8/img/PPOE.png)
 
-![](TENDA-AC8/img/DYNAMIC.png)
+![](/TENDA-AC8/img/DYNAMIC.png)
 
-![](TENDA-AC8/img/STATIC.png)
+![](/TENDA-AC8/img/STATIC.png)
 
 
 Regardless of mode, the `wifiSSID` and `wifiPwd` fields submitted in the request are accepted with no server-side length validation and are persisted to NVRAM as part of the wizard's configuration commit.
@@ -45,37 +45,37 @@ For each affected parameter below, two forms of evidence are provided:
  
 ### PPPoE — `wifiSSID`
  
-![](TENDA-AC8/img/PPOE-WIFI-SSID.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-SSID-UART.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID-UART.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-SSID-UART2.png)
+![](/TENDA-AC8/img/PPOE-WIFI-SSID-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
  
 ### PPPoE — `wifiPwd`
  
-![](TENDA-AC8/img/PPOE-WIFI-PWD.png)
+![](/TENDA-AC8/img/PPOE-WIFI-PWD.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-PWD-UART.png)
+![](/TENDA-AC8/img/PPOE-WIFI-PWD-UART.png)
 
-![](TENDA-AC8/img/PPOE-WIFI-PWD-UART2.png)
+![](/TENDA-AC8/img/PPOE-WIFI-PWD-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
 
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
  
 ### Dynamic — `wifiSSID`
-![](TENDA-AC8/img/DYNAMIC-WIFI-SSID.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-SSID.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-SSID-UART.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-SSID-UART.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-SSID-UART2.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-SSID-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
  
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
@@ -83,35 +83,35 @@ For each affected parameter below, two forms of evidence are provided:
 ### Dynamic — `wifiPwd`
 ![](TENDA-AC8/img/DYNAMIC-WIFI-PWD.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART.png)
 
-![](TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART2.png)
+![](/TENDA-AC8/img/DYNAMIC-WIFI-PWD-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
 
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
  
 ### Static — `wifiSSID`
-![](TENDA-AC8/img/STATIC-WIFI-SSID.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-SSID-UART.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID-UART.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-SSID-UART2.png)
+![](/TENDA-AC8/img/STATIC-WIFI-SSID-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png) 
+![](/TENDA-AC8/img/cyclic-offset.png) 
 
 - Offset: 104
 - Crash register match (`epc`/`ra`/`BadVA`): `0x62616162`
  
 ### Static — `wifiPwd`
-![](TENDA-AC8/img/STATIC-WIFI-PWD.png)
+![](/TENDA-AC8/img/STATIC-WIFI-PWD.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-PWD-UART.png)
+![](/TENDA-AC8/img/STATIC-WIFI-PWD-UART.png)
 
-![](TENDA-AC8/img/STATIC-WIFI-PWD-UART2.png)
+![](/TENDA-AC8/img/STATIC-WIFI-PWD-UART2.png)
 
-![](TENDA-AC8/img/cyclic-offset.png)
+![](/TENDA-AC8/img/cyclic-offset.png)
  
 *[Burp screenshot(s) + UART screenshot(s) go here]*
  
