@@ -81,7 +81,7 @@ All three requests were accepted (`HTTP/1.1 200 OK`, `{"errCode":"0"}`) with no 
 
 ## Affected Parameters
 
-| Mode | Parameter | Request accepted (errCode:0) | Offset | Crash register match (`epc`/`ra`/`BadVA`) | Weaponized PC/RA hijack |
+| Mode | Parameter | Request accepted (errCode:0) | Offset | Crash register match (`epc`/`ra`/`BadVA`) | PC/RA hijack |
 |------|-----------|-------------------------------|--------|---------------------------------------------|--------------------------|
 | PPPoE | `wifiSSID` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
 | PPPoE | `wifiPwd` | ✅ | 104 | `0x62616162` | PC/RA directly overwritten by pattern bytes |
