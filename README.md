@@ -9,4 +9,4 @@
 
 3. [CVE-2026-150737](TENDA-AC8/setWifi-SSID-BOF.md) - Memory Corruption affecting `wifiSSID` parameter `goform/setWifi` endpoint of `tenda ac8v2  02.03.01.90_multi` allowing RCE. Rated CRITICAL,See [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-150737).
 
-4. [CVE-2026-158540](TENDA-AC8/setWizard-BOF.md) - Memory Corruption affected the `wifiSSID` & `wifiPwd` parameter `goform/setwizard` endpoint of `tenda ac8v2 02.03.01.90_multi` allowing RCE. Rated CRITICAL,See [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-158540.
+4. [CVE-2026-158540](TENDA-AC8/setWizard-BOF.md) - Memory Corruption affected the `wifiSSID` & `wifiPwd` parameter `goform/setwizard` endpoint of `tenda ac8v2 02.03.01.90_multi` allowing RCE. Rated CRITICAL,See [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-158540).
